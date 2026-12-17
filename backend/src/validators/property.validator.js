@@ -25,11 +25,12 @@ const basePropertySchema = z.object({
     .array(
       z.string({ error: 'Each image must be a URL string' }).trim().url('Each image must be a valid URL'),
       { error: 'Images must be an array of valid URLs' }
-    )
-    .default([]),
+    ),
 });
 
-export const createPropertySchema = basePropertySchema;
+export const createPropertySchema = basePropertySchema.extend({
+  images: basePropertySchema.shape.images.default([]),
+});
 
 export const updatePropertySchema = basePropertySchema
   .partial()
